@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple HTML Website — One File</title>
+  <meta name="description" content="A clean, responsive single-file website built with HTML (inline CSS only)." />
+
+  <style>
+    /* Reset-ish */
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#5eead4;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color: #e6eef6;background: linear-gradient(180deg,#071025 0%, #071021 60%);-webkit-font-smoothing:antialiased}
+
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo svg{width:44px;height:44px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding:48px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px;font-size: clamp(1.6rem, 3.5vw, 2.4rem);line-height:1.05}
+    p.lead{margin:0;color:var(--muted);font-size:1rem}
+    .cta{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#042027;text-decoration:none;font-weight:700}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .feature{background:var(--card);padding:18px;border-radius:12px}
+    .feature h3{margin:6px 0 0;font-size:1.05rem}
+    .feature p{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
+
+    .portfolio{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .thumb{background:var(--glass);padding:24px;border-radius:10px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    footer{margin-top:40px;padding:26px 0;color:var(--muted);font-size:0.95rem;display:flex;justify-content:space-between}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .features{grid-template-columns:repeat(2,1fr)}
+      .portfolio{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      header{flex-direction:column;align-items:flex-start}
+      nav{margin-top:12px}
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .portfolio{grid-template-columns:1fr}
+    }
+
+    /* utility */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g)" opacity="0.14"/>
+          <path d="M7 12l3 3 7-8" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#7c3aed"/>
+              <stop offset="1" stop-color="#14b8a6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div style="font-weight:800">OneFile</div>
+          <div class="muted" style="font-size:0.8rem;">Simple HTML website</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-card hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Beautiful, fast, single-file website</h1>
+          <p class="lead">A fully responsive HTML document with built-in styles. Perfect as a starter template, portfolio, or mini landing page.</p>
+          <a class="cta" href="#contact">Get in touch — it's free</a>
+        </div>
+
+        <div style="text-align:center">
+          <!-- simple SVG illustration -->
+          <svg width="220" height="160" viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <rect x="8" y="8" width="204" height="144" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.03)"/>
+            <circle cx="60" cy="60" r="24" fill="rgba(94,234,212,0.14)"/>
+            <rect x="100" y="36" width="92" height="24" rx="6" fill="rgba(96,165,250,0.12)"/>
+            <rect x="100" y="72" width="68" height="14" rx="4" fill="rgba(255,255,255,0.02)"/>
+            <rect x="100" y="96" width="52" height="12" rx="4" fill="rgba(255,255,255,0.02)"/>
+          </svg>
+
+          <div class="pill" style="margin-top:12px">No JS • Single file</div>
+        </div>
+      </section>
+
+      <section id="about" class="container" style="padding:0 0 18px 0">
+        <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <h2 style="margin-top:2px">About this template</h2>
+            <p class="muted">This HTML-only template is intentionally minimal: a single file that contains layout, styles, and markup. You can copy, edit, and host it as-is on GitHub Pages, Netlify, or any static web host.</p>
+          </div>
+
+          <div style="width:320px;min-width:220px">
+            <div style="background:var(--card);padding:14px;border-radius:10px">
+              <strong>Quick tips</strong>
+              <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                <li>Change the colors in the <code>&lt;style&gt;</code> block</li>
+                <li>Replace SVGs with your logo or images</li>
+                <li>To make forms functional, hook them to your backend or use a service</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="features" style="margin-top:18px">
+          <div class="feature">
+            <strong>Responsive</strong>
+            <h3>Looks great on phones & desktop</h3>
+            <p>Uses CSS grid and media queries so layout adapts automatically.</p>
+          </div>
+          <div class="feature">
+            <strong>Accessible</strong>
+            <h3>Semantic HTML</h3>
+            <p>Built with landmarks and clear text to help screen readers.</p>
+          </div>
+          <div class="feature">
+            <strong>Lightweight</strong>
+            <h3>Single file, fast to load</h3>
+            <p>No external libraries or heavy assets—easy to host anywhere.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" style="padding-top:6px">
+        <h2 style="margin-bottom:8px">Selected work</h2>
+        <div class="portfolio">
+          <div class="thumb">Project A</div>
+          <div class="thumb">Project B</div>
+          <div class="thumb">Project C</div>
+          <div class="thumb">Project D</div>
+          <div class="thumb">Project E</div>
+          <div class="thumb">Project F</div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:28px">
+        <h2>Contact</h2>
+        <p class="muted">Want this template customized? Email me or copy this file and edit the content directly.</p>
+
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:280px;background:var(--card);padding:16px;border-radius:12px">
+            <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+              <label for="name">Name</label><br />
+              <input id="name" name="name" type="text" placeholder="Your name" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+
+              <label for="email" style="margin-top:10px;display:block">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+
+              <label for="message" style="margin-top:10px;display:block">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="How can I help?" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit"></textarea>
+
+              <div style="margin-top:12px;display:flex;gap:10px">
+                <button type="submit" style="padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#60a5fa);font-weight:700">Send</button>
+                <a href="#" style="align-self:center;color:var(--muted);text-decoration:none">Privacy</a>
+              </div>
+            </form>
+          </div>
+
+          <div style="width:320px;min-width:220px;color:var(--muted)">
+            <strong>Or reach out</strong>
+            <p class="muted" style="margin-top:8px">Email: <a href="mailto:hello@example.com" style="color:var(--accent);text-decoration:none">hello@example.com</a></p>
+            <p class="muted">Address: Anywhere • Remote friendly</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="small">© <span id="year"></span> OneFile · Built with HTML</div>
+      <div class="small muted">Made with ❤️ in your browser</div>
+    </footer>
+  </div>
+
+  <script>
+    // small progressive enhancement: set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
